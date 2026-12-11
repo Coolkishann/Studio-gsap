@@ -1,30 +1,39 @@
 "use client";
 import { TextFadeIn, TextFadeInScope } from "@/components/ui/text-fade-in";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiArrowUpRight as ArrowUpRight, FiCode as Code2, FiLayers as Layers3, FiGlobe as Orbit, FiShoppingBag as ShoppingBag } from "react-icons/fi";
+import { FiArrowUpRight as ArrowUpRight } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
-    id: "01", title: "Animated", subtitle: "Websites", icon: Orbit,
+    id: "01", title: "Animated", subtitle: "Websites",
+    image: "/assets/services/animated-websites.jpg",
+    imageAlt: "Sculpted dark glass wave with glowing orange and white light ribbons",
     description: "Expressive portfolio and brand websites brought to life with smooth motion, scroll storytelling, and responsive craft.",
     tags: ["GSAP animations", "Responsive UI", "Creative frontend"],
   },
   {
-    id: "02", title: "Full-Stack", subtitle: "Web Apps", icon: Layers3,
+    id: "02", title: "Full-Stack", subtitle: "Web Apps",
+    image: "/assets/services/fullstack-apps.jpg",
+    imageAlt: "Modular dark glass cubes connected by glowing orange and white light lines",
     description: "End-to-end web applications with clean interfaces, reliable APIs, authentication, and connected databases.",
     tags: ["React & Next.js", "Node.js & APIs", "PostgreSQL"],
   },
   {
-    id: "03", title: "Interactive", subtitle: "3D & WebGL", icon: Code2,
+    id: "03", title: "Interactive", subtitle: "3D & WebGL",
+    image: "/assets/services/interactive-3d.jpg",
+    imageAlt: "Smoked glass sphere intertwined with chrome loops and orange reflections",
     description: "Immersive shader visuals, 3D scenes, and playful micro-interactions that turn a visit into an experience worth exploring.",
     tags: ["Three.js & WebGL", "Custom shaders", "Micro-interactions"],
   },
   {
-    id: "04", title: "Product", subtitle: "& Commerce", icon: ShoppingBag,
+    id: "04", title: "Product", subtitle: "& Commerce",
+    image: "/assets/services/product-commerce.jpg",
+    imageAlt: "Floating matte black and frosted glass slabs with orange edge highlights",
     description: "Custom storefronts, SaaS dashboards, and tailored digital platforms engineered for clarity and performance.",
     tags: ["Custom storefronts", "Admin dashboards", "API integrations"],
   },
@@ -163,7 +172,6 @@ export default function Services() {
     <section id="services" aria-label="Capabilities" ref={containerRef} className="services-section">
       <div className="services-glow" aria-hidden="true" />
       {services.map((service, i) => {
-        const Icon = service.icon;
         return (
           <div key={service.id} className="service-card" style={{ zIndex: services.length - i }}>
             <TextFadeInScope active={activeService === i}>
@@ -180,7 +188,16 @@ export default function Services() {
                   </h2>
                   <TextFadeIn delay={0.15}>{service.description}</TextFadeIn>
                 </div>
-                <div className="service-symbol" aria-hidden="true"><Icon strokeWidth={1} /></div>
+                <div className="service-symbol">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width={320}
+                    height={320}
+                    sizes="(max-width: 768px) 0px, (max-width: 1200px) 220px, 300px"
+                    className="service-image"
+                  />
+                </div>
               </div>
               <div className="service-bottomline">
                 <ul className="service-tags">

@@ -3,15 +3,15 @@
 .viewport { position: sticky; top: 0; height: 100svh; width: 100%; overflow: hidden; isolation: isolate; }
 .imageFrame { position: absolute; inset: 0; overflow: hidden; will-change: transform, clip-path; }
 .image { position: absolute; inset: 0; background: radial-gradient(ellipse at 35% 50%, #2d1002 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, #3d1804 0%, #050505 75%); }
-.scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.65), rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.7)), linear-gradient(180deg, rgba(0,0,0,0.2), transparent 45%, rgba(0,0,0,0.45)); }
+.scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.72), rgba(0,0,0,0.18) 48%, rgba(0,0,0,0.82)), linear-gradient(180deg, rgba(0,0,0,0.22), transparent 45%, rgba(0,0,0,0.52)); }
 .topline, .bottomline { position: absolute; left: 5.5%; right: 5.5%; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 12px; line-height: 1.5; color: #b8c8c9; }
 .topline { top: 7%; }
 .topline > span:first-child { font-size: 14px; color: #fff; }
-.content { position: absolute; inset: 23% 5.5% 20%; display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 25%); justify-content: space-between; align-items: center; gap: 24px; }
+.content { position: absolute; z-index: 1; inset: 23% 5.5% 20%; display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 25%); justify-content: space-between; align-items: center; gap: 24px; }
 .title { margin: 0; font-family: var(--font-inter), Arial, sans-serif; font-size: clamp(40px, 5.8vw, 88px); font-weight: 400; line-height: 1.13; letter-spacing: -0.065em; text-transform: none; }
 .description { font-size: clamp(13px, 1.1vw, 16px); font-weight: 400; line-height: 1.7; color: #e5e5e5; }
 .description p + p { margin-top: 20px; }
-.description a { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: #FF7A1A; font-size: 13px; text-decoration: none; }
+.description a { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: #FF8C24; font-weight: 500; font-size: 13px; text-decoration: none; }
 .description a:hover { color: #fff; }
 .description a:focus-visible { outline: 2px solid #FF7A1A; outline-offset: 5px; }
 .bottomline { bottom: 7%; }

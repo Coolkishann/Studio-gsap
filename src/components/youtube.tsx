@@ -13,7 +13,17 @@ type SlidePart = {
   accent?: boolean;
 };
 
-const slides: Array<{ type: "search" | "text"; parts: SlidePart[] }> = [
+type SlideConfig = {
+  type: "search" | "text";
+  parts: SlidePart[];
+  bg: string;
+  textColor: string;
+  accentColor: string;
+  cardBg?: string;
+  cardBorder?: string;
+};
+
+const slides: SlideConfig[] = [
   {
     type: "search",
     parts: [
@@ -21,6 +31,11 @@ const slides: Array<{ type: "search" | "text"; parts: SlidePart[] }> = [
       { text: "web developer", accent: true },
       { text: " portfolio" },
     ],
+    bg: "#FFF0E5",
+    textColor: "#0A0A0A",
+    accentColor: "#EA580C",
+    cardBg: "#FFFFFF",
+    cardBorder: "#F5D0B5",
   },
   {
     type: "search",
@@ -28,6 +43,11 @@ const slides: Array<{ type: "search" | "text"; parts: SlidePart[] }> = [
       { text: "kishan", accent: true },
       { text: " — frontend & full-stack" },
     ],
+    bg: "#0A0A0A",
+    textColor: "#FFFFFF",
+    accentColor: "#FF7A1A",
+    cardBg: "#141414",
+    cardBorder: "#2E2E2E",
   },
   {
     type: "text",
@@ -35,6 +55,9 @@ const slides: Array<{ type: "search" | "text"; parts: SlidePart[] }> = [
       { text: "Thoughtful interfaces. " },
       { text: "Expressive motion.", accent: true },
     ],
+    bg: "#FF6B00",
+    textColor: "#0A0A0A",
+    accentColor: "#FFFFFF",
   },
   {
     type: "text",
@@ -42,10 +65,13 @@ const slides: Array<{ type: "search" | "text"; parts: SlidePart[] }> = [
       { text: "Designed with clarity. " },
       { text: "Engineered to perform.", accent: true },
     ],
+    bg: "#050505",
+    textColor: "#FFFFFF",
+    accentColor: "#FF7A1A",
   },
 ];
 
-function renderSlideParts(parts: SlidePart[], active: boolean) {
+function renderSlideParts(parts: SlidePart[], active: boolean, accentColor: string) {
   let wordsBefore = 0;
   return parts.map((part, idx) => {
     const delay = wordsBefore * 0.07;
@@ -57,7 +83,7 @@ function renderSlideParts(parts: SlidePart[], active: boolean) {
         active={active}
         delay={delay}
         staggerDelay={0.07}
-        style={part.accent ? { color: "var(--section-link, #EA580C)" } : undefined}
+        style={part.accent ? { color: accentColor } : undefined}
       >
         {part.text}
       </TextFadeIn>
@@ -70,6 +96,8 @@ export default function BusinessGrowthShowcase() {
   const introRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const slidesRef = useRef<HTMLDivElement[]>([]);
+  const bgRefs = useRef<HTMLDivElement[]>([]);
+  const exitBgRef = useRef<HTMLDivElement>(null);
 
   const [activeIndex, setActiveIndex] = useState(-1);
   const [introActive, setIntroActive] = useState(true);
@@ -84,8 +112,6 @@ export default function BusinessGrowthShowcase() {
         opacity: 1,
       });
 
-
-
       gsap.set(contentRef.current, {
         opacity: 1,
         y: 0,
@@ -94,6 +120,10 @@ export default function BusinessGrowthShowcase() {
       gsap.set(slidesRef.current, {
         opacity: 0,
         scale: 0.95,
+      });
+
+      gsap.set([...bgRefs.current, exitBgRef.current].filter(Boolean), {
+        clipPath: "circle(0% at 50% 50%)",
       });
 
       // ----------------------------
@@ -117,7 +147,7 @@ export default function BusinessGrowthShowcase() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: () => `+=${window.innerHeight * 2.2}`,
+          end: () => `+=${window.innerHeight * 2.6}`,
           invalidateOnRefresh: true,
           scrub: 0.35,
           pin: true,
@@ -125,38 +155,56 @@ export default function BusinessGrowthShowcase() {
         },
       });
 
-      // The intro is already readable when the white section enters view.
-      tl.to({}, { duration: 0.65 });
+      // The intro is already readable when the section enters view.
+      tl.to({}, { duration: 0.55 });
 
       // Step 1: Intro fades and zooms out
       tl.to([introRef.current, contentRef.current], {
         scale: 0.8,
         opacity: 0,
-        duration: 0.4,
+        duration: 0.35,
         ease: "power2.in",
       });
 
-      // Step 2: Each slide appears one by one
+      // Step 2: Each slide appears one by one with a center-expanding background reveal
       slides.forEach((_, i) => {
-        tl.to(slidesRef.current[i], {
-          opacity: 1,
-          scale: 1,
-          duration: 0.4,
-        });
+        tl.to(
+          bgRefs.current[i],
+          {
+            clipPath: "circle(150% at 50% 50%)",
+            duration: 0.55,
+            ease: "power2.out",
+          },
+        );
 
         tl.to(
-          {},
+          slidesRef.current[i],
           {
-            duration: 0.7,
-          }
+            opacity: 1,
+            scale: 1,
+            duration: 0.35,
+            ease: "power2.out",
+          },
+          "<0.1",
         );
+
+        tl.to({}, { duration: 0.65 });
 
         tl.to(slidesRef.current[i], {
           opacity: 0,
           scale: 1.05,
-          duration: 0.3,
+          duration: 0.28,
         });
       });
+
+      // Step 3: Expand back to light surface from center so handoff to the next section is seamless
+      if (exitBgRef.current) {
+        tl.to(exitBgRef.current, {
+          clipPath: "circle(150% at 50% 50%)",
+          duration: 0.45,
+          ease: "power2.out",
+        }, "<0.05");
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -176,14 +224,34 @@ export default function BusinessGrowthShowcase() {
         justifyContent: "center",
       }}
     >
-      {/* Blue Glow Background */}
+      {/* Center-expanding background layers per scroll slide */}
+      {slides.map((slide, i) => (
+        <div
+          key={`bg-${i}`}
+          ref={(el) => {
+            if (el) bgRefs.current[i] = el;
+          }}
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 1,
+            background: slide.bg,
+            clipPath: "circle(0% at 50% 50%)",
+            pointerEvents: "none",
+          }}
+        />
+      ))}
       <div
+        ref={exitBgRef}
+        aria-hidden="true"
         style={{
           position: "absolute",
           inset: 0,
-          background: "none",
-          filter: "blur(30px)",
-          opacity: activeIndex >= 0 ? 1 : 0, // Only show glow after intro
+          zIndex: 1,
+          background: "var(--background, #FAFAFA)",
+          clipPath: "circle(0% at 50% 50%)",
+          pointerEvents: "none",
         }}
       />
 
@@ -246,12 +314,12 @@ export default function BusinessGrowthShowcase() {
                 minHeight: "60px",
                 padding: "12px 0",
                 borderRadius: "16px",
-                border: "1px solid var(--border)",
+                border: `1px solid ${slide.cardBorder ?? "var(--border)"}`,
                 display: "flex",
                 alignItems: "center",
-                background: "var(--card)",
+                background: slide.cardBg ?? "var(--card)",
                 backdropFilter: "blur(8px)",
-                color: "var(--section-text, #111827)",
+                color: slide.textColor,
               }}
             >
               <div
@@ -263,15 +331,15 @@ export default function BusinessGrowthShowcase() {
                   overflow: "hidden",
                 }}
               >
-                {renderSlideParts(slide.parts, activeIndex === i)}
+                {renderSlideParts(slide.parts, activeIndex === i, slide.accentColor)}
               </div>
               <div
                 style={{
                   width: "60px",
-                  borderLeft: "1px solid var(--border)",
+                  borderLeft: `1px solid ${slide.cardBorder ?? "var(--border)"}`,
                   display: "grid",
                   placeItems: "center",
-                  color: "var(--section-link, #EA580C)",
+                  color: slide.accentColor,
                 }}
               >
                 <Search size={20} color="currentColor" />
@@ -290,7 +358,7 @@ export default function BusinessGrowthShowcase() {
           ) : (
             <div
               style={{
-                color: "var(--section-text, #0A0A0A)",
+                color: slide.textColor,
                 fontSize: "clamp(2rem, 4vw, 4rem)",
                 fontWeight: 400,
                 letterSpacing: "-0.065em",
@@ -300,7 +368,7 @@ export default function BusinessGrowthShowcase() {
                 lineHeight: 1.3,
               }}
             >
-              <p style={{ margin: 0 }}>{renderSlideParts(slide.parts, activeIndex === i)}</p>
+              <p style={{ margin: 0 }}>{renderSlideParts(slide.parts, activeIndex === i, slide.accentColor)}</p>
             </div>
           )}
         </div>
