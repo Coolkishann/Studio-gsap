@@ -1,0 +1,100 @@
+/* A continuous black surface after About through the last service card. */
+.dark-sections {
+  position: relative;
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #0A0A0A;
+  --card-foreground: #FFFFFF;
+  --muted-foreground: #A3A3A3;
+  --border: #262626;
+  --accent: #FF8C24;
+  --neon-ice: #FF8C24;
+  --bright-sky: #FF6B00;
+  background: #000000;
+  color: var(--foreground);
+  color-scheme: dark;
+}
+.dark-sections .section-title { color: var(--foreground); }
+.dark-sections .skills-description,
+.dark-sections .service-content p { color: var(--muted-foreground); }
+
+/* The last service card expands into this palette. */
+.light-sections {
+  --section-text: #0A0A0A;
+  --section-secondary-text: #525252;
+  --section-link: #EA580C;
+  --background: #FAFAFA;
+  --card: #FFFFFF;
+  --secondary: #FFF0E6;
+  --foreground: #0A0A0A;
+  --card-foreground: #0A0A0A;
+  --secondary-foreground: #0A0A0A;
+  --muted-foreground: #525252;
+  --muted-text: #737373;
+  --border: #E5E5E5;
+  --primary: #FF6B00;
+  --primary-foreground: #0A0A0A;
+  --account-blue: #EA580C;
+  --account-mint: #FF8C24;
+  --positive-badge: #FFF0E6;
+  --positive-text: #C2410C;
+  --negative-text: #DC2626;
+  --accent: #EA580C;
+  --accent-foreground: #FFFFFF;
+  --neon-ice: #EA580C;
+  --bright-sky: #FF6B00;
+  --ring: #FF6B00;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A0A0A;
+  color: var(--foreground);
+  background: var(--background);
+  color-scheme: light;
+}
+.light-sections #growth {
+  color: var(--section-text);
+  background: radial-gradient(ellipse at 50% 50%, var(--secondary), transparent 70%);
+}
+.light-sections .growth-search {
+  box-shadow: 0 16px 60px rgba(255, 107, 0, 0.08);
+}
+.light-sections .faq-section { background: var(--background); }
+.light-sections #faq-title,
+.light-sections .faq-accordion button { color: var(--section-text); }
+.light-sections .faq-description,
+.light-sections .faq-accordion .accordion-content { color: var(--section-secondary-text); }
+.light-sections .faq-eyebrow,
+.light-sections #faq-title .title-accent,
+.light-sections .faq-accordion button svg,
+.light-sections .faq-accordion button:hover { color: var(--section-link); }
+.light-sections #growth .title-accent { color: var(--section-link); }
+.light-sections .faq-accordion {
+  padding: 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.05);
+}
+.light-sections .faq-section a {
+  padding: 13px 22px;
+  border-radius: 100px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  text-decoration: none;
+}
+.light-sections .faq-section a:hover { background: var(--account-mint); }
+.light-sections .footer-container {
+  color: var(--foreground);
+  border-top: 1px solid var(--border);
+}
+.light-sections .footer-tagline,
+.light-sections .footer-company-name,
+.light-sections .footer-link,
+.light-sections .footer-location { color: var(--muted-foreground); }
+.light-sections .footer-domain { color: var(--account-blue); }
+.light-sections .footer-year { color: var(--muted-foreground); }
+.light-sections .footer-copyright-symbol { color: var(--muted-text); }
+.light-sections .footer-bottom { border-color: var(--border); }
+.light-sections .footer-link:hover,
+.light-sections .footer-domain:hover { color: var(--foreground); }
+.light-sections a:focus-visible,
+.light-sections button:focus-visible { outline-color: var(--account-blue); }

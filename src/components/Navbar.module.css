@@ -1,0 +1,40 @@
+.header { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.brand { position: relative; display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; color: #ffffff; text-decoration: none; }
+.brand .logo { width: auto; height: auto; flex-shrink: 0; }
+.wordmark { white-space: nowrap; font-family: var(--font-outfit), var(--font-inter), sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+.wordmark sup { margin-left: 3px; font-size: 11px; letter-spacing: 0; }
+.nav { display: flex; align-items: center; gap: clamp(20px, 2.7vw, 42px); }
+.nav a { color: #d4d4d4; font-size: 13px; text-decoration: none; transition: color 180ms; }
+.nav a:hover { color: #fff; }
+.button { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 20px; min-height: 46px; width: max-content; padding: 6px 6px 6px 20px; border-radius: 100px; background: #FF6B00; color: #0a0a0a; font-size: 13px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; transition: background 180ms, transform 180ms; }
+.buttonLabel { display: block; }
+.buttonIcon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: #0a0a0a; color: #FF6B00; }
+.button:hover { background: #FF8C24; transform: translateY(-2px); }
+.button:active { transform: translateY(0); }
+.header a:focus-visible { outline: 2px solid #FF6B00; outline-offset: 5px; }
+.header[data-tone="light"] .brand { color: var(--section-text, #0a0a0a); }
+.header[data-tone="light"] .nav a { color: var(--section-secondary-text, #525252); }
+.header[data-tone="light"] .nav a:hover { color: var(--account-blue, #EA580C); }
+.header[data-tone="light"] a:focus-visible { outline-color: var(--account-blue, #EA580C); }
+@media (max-width: 1000px) {
+  .header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; }
+  .brand { grid-column: 1; grid-row: 1; }
+  .nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 24px; }
+  .nav a { font-size: 12px; }
+  .button { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 600px) {
+  .header { gap: 18px 12px; }
+  .brand { gap: 7px; }
+  .wordmark { font-size: 22px; }
+  .button { min-height: 44px; padding: 6px 6px 6px 14px; gap: 10px; font-size: 12px; }
+  .buttonIcon { flex-basis: 32px; width: 32px; height: 32px; }
+  .nav { width: 100%; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .wordmark { font-size: 20px; }
+  .button { gap: 8px; padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header a { transition: none; }
+}

@@ -1,0 +1,45 @@
+.section {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+  padding-block: clamp(24px, 3vw, 48px);
+  overflow: hidden;
+  background: transparent;
+  color: var(--card, #fff);
+  isolation: isolate;
+}
+
+.ribbon {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  flex: 0 0 auto;
+  width: max(100%, 900px);
+  height: auto;
+}
+
+.band { fill: var(--card, #fff); }
+
+.text {
+  fill: var(--section-text, #0a0a0a);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+

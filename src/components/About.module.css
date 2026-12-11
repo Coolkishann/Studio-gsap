@@ -1,0 +1,49 @@
+.sequence { position: relative; background: transparent; }
+.section { position: relative; height: 280svh; min-height: 0; overflow: visible; background: transparent; color: #ffffff; font-family: var(--font-inter), Arial, sans-serif; }
+.viewport { position: sticky; top: 0; height: 100svh; width: 100%; overflow: hidden; isolation: isolate; }
+.imageFrame { position: absolute; inset: 0; overflow: hidden; will-change: transform, clip-path; }
+.image { position: absolute; inset: 0; background: radial-gradient(ellipse at 35% 50%, #2d1002 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, #3d1804 0%, #050505 75%); }
+.scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.65), rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.7)), linear-gradient(180deg, rgba(0,0,0,0.2), transparent 45%, rgba(0,0,0,0.45)); }
+.topline, .bottomline { position: absolute; left: 5.5%; right: 5.5%; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 12px; line-height: 1.5; color: #b8c8c9; }
+.topline { top: 7%; }
+.topline > span:first-child { font-size: 14px; color: #fff; }
+.content { position: absolute; inset: 23% 5.5% 20%; display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 25%); justify-content: space-between; align-items: center; gap: 24px; }
+.title { margin: 0; font-family: var(--font-inter), Arial, sans-serif; font-size: clamp(40px, 5.8vw, 88px); font-weight: 400; line-height: 1.13; letter-spacing: -0.065em; text-transform: none; }
+.description { font-size: clamp(13px, 1.1vw, 16px); font-weight: 400; line-height: 1.7; color: #e5e5e5; }
+.description p + p { margin-top: 20px; }
+.description a { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: #FF7A1A; font-size: 13px; text-decoration: none; }
+.description a:hover { color: #fff; }
+.description a:focus-visible { outline: 2px solid #FF7A1A; outline-offset: 5px; }
+.bottomline { bottom: 7%; }
+.scrollHint { display: flex; align-items: center; gap: 10px; }
+.reduced { height: 100svh; }
+@media (max-width: 900px) {
+  .content { grid-template-columns: minmax(0, 32%) minmax(0, 28%); }
+  .title { font-size: clamp(36px, 6vw, 64px); }
+  .description { font-size: 12px; }
+}
+@media (max-width: 600px) {
+  .section { height: 250svh; }
+  .topline, .bottomline { left: 6%; right: 6%; font-size: 10px; }
+  .topline { top: 5%; }
+  .topline > span:first-child { font-size: 12px; }
+  .content { inset: 14% 6% 15%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .title { font-size: clamp(34px, 8.6vw, 52px); }
+  .description { align-self: flex-end; width: min(83%, 330px); font-size: 12px; line-height: 1.65; text-shadow: 0 1px 12px rgba(0,0,0,0.4); }
+  .description p + p { margin-top: 12px; }
+  .description a { margin-top: 18px; font-size: 12px; }
+  .bottomline { bottom: 5%; }
+  .reduced { height: 100svh; }
+}
+@media (max-height: 600px) and (min-width: 601px) {
+  .content { inset-block: 17%; }
+  .title { font-size: clamp(36px, 5vw, 64px); }
+  .description { font-size: 12px; }
+  .description p + p { margin-top: 12px; }
+  .description a { margin-top: 16px; }
+}
+@media (max-height: 700px) and (max-width: 600px) {
+  .content { inset-block: 12%; gap: 16px; }
+  .title { font-size: 30px; line-height: 1.1; }
+  .description { font-size: 11px; line-height: 1.5; }
+}

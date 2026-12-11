@@ -1,0 +1,71 @@
+.footer-container {
+  position: relative;
+  width: 100%;
+  padding: clamp(32px, 5vw, 72px) clamp(24px, 5.5vw, 80px);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--foreground, #fff);
+  background: transparent;
+}
+.footer-container p { margin: 0; }
+.footer-container a { text-decoration: none; }
+.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.footer-tagline, .footer-year, .footer-company-name, .footer-link, .footer-location {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--muted-foreground, #525252);
+}
+.footer-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF6B00;
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.45);
+  flex-shrink: 0;
+}
+.footer-domain {
+  font: inherit;
+  font-weight: 600;
+  color: #EA580C;
+  transition: color 180ms;
+}
+.footer-middle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); align-items: center; gap: clamp(32px, 4vw, 80px); padding-block: clamp(44px, 7vw, 100px); }
+.footer-main-brand {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  color: #FF6B00;
+}
+.footer-brand-wordmark {
+  display: inline-block;
+  font-family: var(--font-outfit), var(--font-inter), sans-serif;
+  font-size: clamp(3.75rem, 13vw, 11rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #FF6B00;
+}
+.footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; padding-top: 32px; border-top: 1px solid var(--border, #e5e5e5); }
+.footer-details { display: grid; gap: 24px; min-width: 0; }
+.footer-company-name { max-width: 320px; }
+.footer-links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.footer-container a:hover { color: var(--account-blue, #EA580C); }
+.footer-container a:focus-visible { outline: 2px solid var(--account-blue, #EA580C); outline-offset: 5px; }
+@media (max-width: 1000px) {
+  .footer-middle { grid-template-columns: 1fr; gap: 32px; }
+  .footer-details { max-width: 400px; }
+}
+@media (max-width: 600px) {
+  .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .footer-details { width: 100%; max-width: none; }
+  .footer-year { order: 2; }
+}

@@ -1,0 +1,17 @@
+.web-threads-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.web-threads-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.web-threads-fallback { width: 100%; height: 100%; opacity: 0.35; }
+.web-threads-container:has(.web-threads-canvas) .web-threads-fallback { display: none; }
