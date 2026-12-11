@@ -6,6 +6,7 @@ import InfinityThreads from "@/components/InfinityThreads";
 import WebThreads from "@/components/WebThreads";
 import { ArrowUpRight, Globe2, Search, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { company } from "@/lib/company";
 import styles from "./Hero.module.css";
 
 export default function Hero({ variant = "home" }: { variant?: "home" | "about" }) {
@@ -61,7 +62,7 @@ export default function Hero({ variant = "home" }: { variant?: "home" | "about" 
           <motion.div className={styles.aside} {...entrance(0, 32, 0.65)}>
             <div className={styles.asideCopy}>
               <p><TextFadeIn as="span" delay={0.65}>{isAbout ? "I'm Kishan — a creative web developer and designer turning ideas into fast, expressive websites and scalable applications. Based in Mumbai, collaborating worldwide." : "I'm Kishan — a creative web developer & designer building animated websites, full-stack applications, and memorable digital products."}</TextFadeIn></p>
-              <a className={styles.collabLink} href={isAbout ? "/contact" : "/about"}>
+              <a className={styles.collabLink} href={`mailto:${company.email}?subject=Let's%20Collaborate`}>
                 <TextFadeIn as="span" delay={0.75}>{"Let's Collaborate"}</TextFadeIn>
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>

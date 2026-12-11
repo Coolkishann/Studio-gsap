@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, Compass, Code2, MessagesSquare, TrendingUp } from "lucide-react";
 import Hero from "@/components/Hero";
@@ -25,6 +26,7 @@ const team = [
 ];
 
 export default function AboutPage() {
+  notFound();
   return (
     <main className={styles.aboutPage}>
       <div className={styles.aboutGradient}>

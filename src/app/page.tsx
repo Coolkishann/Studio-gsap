@@ -42,11 +42,11 @@ export default function Home() {
         <Hero />
       </div>
 
+      <GradientSlider />
       <div style={{ position: "relative", zIndex: 2 }}>
         <About />
       </div>
 
-      <GradientSlider />
 
       <div className="dark-sections">
       {/* <MapDemo /> */}

@@ -147,22 +147,22 @@ export default function BusinessGrowthShowcase() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: () => `+=${window.innerHeight * 2.6}`,
+          end: () => `+=${window.innerHeight * 5.5}`,
           invalidateOnRefresh: true,
-          scrub: 0.35,
+          scrub: 0.5,
           pin: true,
           anticipatePin: 1,
         },
       });
 
       // The intro is already readable when the section enters view.
-      tl.to({}, { duration: 0.55 });
+      tl.to({}, { duration: 0.9 });
 
       // Step 1: Intro fades and zooms out
       tl.to([introRef.current, contentRef.current], {
         scale: 0.8,
         opacity: 0,
-        duration: 0.35,
+        duration: 0.45,
         ease: "power2.in",
       });
 
@@ -172,7 +172,7 @@ export default function BusinessGrowthShowcase() {
           bgRefs.current[i],
           {
             clipPath: "circle(150% at 50% 50%)",
-            duration: 0.55,
+            duration: 0.75,
             ease: "power2.out",
           },
         );
@@ -182,18 +182,18 @@ export default function BusinessGrowthShowcase() {
           {
             opacity: 1,
             scale: 1,
-            duration: 0.35,
+            duration: 0.45,
             ease: "power2.out",
           },
-          "<0.1",
+          "<0.12",
         );
 
-        tl.to({}, { duration: 0.65 });
+        tl.to({}, { duration: 1.5 });
 
         tl.to(slidesRef.current[i], {
           opacity: 0,
           scale: 1.05,
-          duration: 0.28,
+          duration: 0.4,
         });
       });
 
@@ -201,7 +201,7 @@ export default function BusinessGrowthShowcase() {
       if (exitBgRef.current) {
         tl.to(exitBgRef.current, {
           clipPath: "circle(150% at 50% 50%)",
-          duration: 0.45,
+          duration: 0.65,
           ease: "power2.out",
         }, "<0.05");
       }

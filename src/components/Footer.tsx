@@ -19,12 +19,12 @@ export default function Footer() {
         <div className="footer-details">
           <p className="footer-company-name">Creative web developer &amp; designer crafting expressive websites and full-stack applications.</p>
           <nav className="footer-links-grid" aria-label="Footer navigation">
-            <Link href="/about" className="footer-link">About me</Link>
             <Link href="/#services" className="footer-link">Capabilities</Link>
             <Link href="/#skills" className="footer-link">Tech stack</Link>
-            <Link href="/#faq" className="footer-link">FAQs</Link>
             <Link href="/#creative-playground" className="footer-link">Showcase</Link>
-            <Link href="/contact" className="footer-link">Contact</Link>
+            <Link href="/#pricing" className="footer-link">Project scopes</Link>
+            <Link href="/#faq" className="footer-link">FAQs</Link>
+            <Link href="/#growth" className="footer-link">Highlights</Link>
           </nav>
         </div>
       </div>

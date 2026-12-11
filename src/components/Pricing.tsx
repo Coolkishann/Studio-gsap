@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
+import { company } from "@/lib/company";
 import styles from "./Pricing.module.css";
 
 // Portfolio collaboration scopes tailored for client and product builds.
@@ -23,13 +23,13 @@ export default function Pricing() {
             <h3>{plan.name}</h3>
             <p className={styles.description}>{plan.description}</p>
             <div className={styles.price}>Custom quote<span>Tailored to your project scope</span></div>
-            <Link href={`/contact?plan=${encodeURIComponent(plan.name)}#enquiry`} className={styles.button}>Inquire about {plan.name.toLowerCase()} <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <a href={`mailto:${company.email}?subject=${encodeURIComponent(`Project inquiry: ${plan.name}`)}`} className={styles.button}>Inquire about {plan.name.toLowerCase()} <ArrowUpRight size={18} aria-hidden="true" /></a>
             <p className={styles.included}>WHAT&apos;S INCLUDED</p>
             <ul>{plan.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul>
           </article>
         ))}
       </div>
-      <p className={styles.note}>Looking for freelance support, contract work, or a custom build? <Link href="/contact#enquiry">Let&apos;s discuss your project <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
+      <p className={styles.note}>Looking for freelance support, contract work, or a custom build? <a href={`mailto:${company.email}?subject=Custom%20Project%20Inquiry`}>Let&apos;s discuss your project <ArrowUpRight size={14} aria-hidden="true" /></a></p>
     </section>
   );
 }

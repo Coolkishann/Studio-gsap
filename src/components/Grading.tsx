@@ -192,9 +192,9 @@ export default function Services() {
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
-                    width={320}
-                    height={320}
-                    sizes="(max-width: 768px) 0px, (max-width: 1200px) 220px, 300px"
+                    width={460}
+                    height={460}
+                    sizes="(max-width: 768px) 0px, (max-width: 1200px) 340px, 460px"
                     className="service-image"
                   />
                 </div>

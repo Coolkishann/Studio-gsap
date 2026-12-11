@@ -4,14 +4,15 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { TextFadeIn } from "@/components/ui/text-fade-in";
+import { company } from "@/lib/company";
 import styles from "./Navbar.module.css";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Projects", href: "/#creative-playground" },
   { label: "Capabilities", href: "/#services" },
-  { label: "Contact", href: "/contact" },
+  { label: "Scopes", href: "/#pricing" },
+  { label: "FAQs", href: "/#faq" },
 ];
 
 export default function Navbar({ tone = "dark" }: { tone?: "light" | "dark" }) {
@@ -39,7 +40,7 @@ export default function Navbar({ tone = "dark" }: { tone?: "light" | "dark" }) {
           </a>
         ))}
       </nav>
-      <a className={styles.button} href="/contact#enquiry">
+      <a className={styles.button} href={`mailto:${company.email}?subject=Project%20Inquiry`}>
         <span className={styles.buttonLabel}>Get in Touch</span>
         <span className={styles.buttonIcon}><ArrowRight size={17} aria-hidden="true" /></span>
       </a>

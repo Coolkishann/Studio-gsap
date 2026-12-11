@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ContactForm from "@/components/ContactForm";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  notFound();
   return (
     <main className={`light-sections ${styles.page}`}>
       <div>
