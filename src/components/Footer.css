@@ -1,71 +1,101 @@
 .footer-container {
   position: relative;
   width: 100%;
-  padding: clamp(32px, 5vw, 72px) clamp(24px, 5.5vw, 80px);
+  padding: clamp(40px, 6vw, 80px) clamp(24px, 5.5vw, 80px) clamp(20px, 3vw, 40px);
+  border-top-left-radius: clamp(28px, 4.5vw, 60px);
+  border-top-right-radius: clamp(28px, 4.5vw, 60px);
+  overflow: hidden;
   font-family: var(--font-inter), Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.65;
   letter-spacing: 0;
-  color: var(--foreground, #fff);
+  color: #FFFFFF;
   background: transparent;
+}
+.footer-bg-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #FF6B00;
+  transform-origin: bottom;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  pointer-events: none;
+}
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 84px);
 }
 .footer-container p { margin: 0; }
 .footer-container a { text-decoration: none; }
-.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.footer-tagline, .footer-year, .footer-company-name, .footer-link, .footer-location {
+.footer-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  align-items: start;
+  gap: clamp(32px, 4vw, 80px);
+}
+.footer-meta {
+  display: grid;
+  gap: 20px;
+}
+.footer-company-name {
+  max-width: 380px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+.footer-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+.footer-year, .footer-location {
   font: inherit;
-  letter-spacing: inherit;
-  color: var(--muted-foreground, #525252);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
 }
-.footer-tagline {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
 }
-.footer-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #FF6B00;
-  box-shadow: 0 0 10px rgba(255, 107, 0, 0.45);
-  flex-shrink: 0;
-}
-.footer-domain {
+.footer-link {
   font: inherit;
-  font-weight: 600;
-  color: #EA580C;
-  transition: color 180ms;
+  font-weight: 500;
+  color: #FFFFFF;
+  transition: color 180ms ease, opacity 180ms ease;
 }
-.footer-middle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); align-items: center; gap: clamp(32px, 4vw, 80px); padding-block: clamp(44px, 7vw, 100px); }
+.footer-bottom-brand {
+  padding-top: clamp(16px, 3vw, 32px);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  justify-content: center;
+}
 .footer-main-brand {
   position: relative;
   display: inline-block;
   width: fit-content;
-  color: #FF6B00;
+  color: #FFFFFF;
 }
 .footer-brand-wordmark {
   display: inline-block;
   font-family: var(--font-outfit), var(--font-inter), sans-serif;
-  font-size: clamp(3.75rem, 13vw, 11rem);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
+  font-size: clamp(4.25rem, 17vw, 15.5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.85;
   text-transform: uppercase;
-  color: #FF6B00;
+  color: #FFFFFF;
 }
-.footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; padding-top: 32px; border-top: 1px solid var(--border, #e5e5e5); }
-.footer-details { display: grid; gap: 24px; min-width: 0; }
-.footer-company-name { max-width: 320px; }
-.footer-links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
-.footer-container a:hover { color: var(--account-blue, #EA580C); }
-.footer-container a:focus-visible { outline: 2px solid var(--account-blue, #EA580C); outline-offset: 5px; }
+.footer-container a:hover { color: #0A0A0A; }
+.footer-container a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 5px; }
 @media (max-width: 1000px) {
   .footer-middle { grid-template-columns: 1fr; gap: 32px; }
-  .footer-details { max-width: 400px; }
 }
 @media (max-width: 600px) {
-  .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .footer-details { width: 100%; max-width: none; }
-  .footer-year { order: 2; }
+  .footer-meta-row { flex-direction: column; gap: 6px; }
 }

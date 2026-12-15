@@ -68,11 +68,11 @@
 .light-sections .faq-accordion button:hover { color: var(--section-link); }
 .light-sections #growth .title-accent { color: var(--section-link); }
 .light-sections .faq-accordion {
-  padding: 0 24px;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--card);
-  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.05);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .light-sections .faq-section a {
   padding: 13px 22px;
@@ -83,18 +83,13 @@
 }
 .light-sections .faq-section a:hover { background: var(--account-mint); }
 .light-sections .footer-container {
-  color: var(--foreground);
-  border-top: 1px solid var(--border);
+  color: #FFFFFF;
 }
 .light-sections .footer-tagline,
 .light-sections .footer-company-name,
-.light-sections .footer-link,
-.light-sections .footer-location { color: var(--muted-foreground); }
-.light-sections .footer-domain { color: var(--account-blue); }
-.light-sections .footer-year { color: var(--muted-foreground); }
-.light-sections .footer-copyright-symbol { color: var(--muted-text); }
-.light-sections .footer-bottom { border-color: var(--border); }
-.light-sections .footer-link:hover,
-.light-sections .footer-domain:hover { color: var(--foreground); }
+.light-sections .footer-link { color: #FFFFFF; }
+.light-sections .footer-year,
+.light-sections .footer-location { color: rgba(255, 255, 255, 0.85); }
+.light-sections .footer-link:hover { color: #0A0A0A; }
 .light-sections a:focus-visible,
 .light-sections button:focus-visible { outline-color: var(--account-blue); }

@@ -3,16 +3,46 @@
 import { TextFadeIn } from "@/components/ui/text-fade-in";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { createGradientSlider } from "@/lib/gradient-slider";
 
 const slides = [
-  { image: "img01.webp", title: "Spatial Editorial Concept", alt: "Editorial spatial interface showcase study one" },
-  { image: "img02.webp", title: "Botanical Studio Experience", alt: "Interactive studio concept study two" },
-  { image: "img03.webp", title: "Architectural Portfolio Layout", alt: "Minimal architectural layout study three" },
-  { image: "img04.webp", title: "Brand Identity & Motion", alt: "Visual identity and color study four" },
-  { image: "img05.webp", title: "Interactive WebGL Study", alt: "Creative web showcase study five" },
-  { image: "img06.webp", title: "Minimal Commerce Concept", alt: "Modern storefront design study six" },
+  {
+    image: "img01.png",
+    title: "NovaShape — GLSL Shader Power",
+    alt: "NovaShape interactive GLSL particle shader website",
+    href: "https://novashape.vercel.app",
+    external: true,
+  },
+  {
+    image: "img02.png",
+    title: "kishan — Creative Portfolio",
+    alt: "Kishan creative developer portfolio website",
+    href: "#home",
+    external: false,
+  },
+  {
+    image: "img03.png",
+    title: "SrcStash — Developer Resource Stash",
+    alt: "SrcStash developer bookmarking and resource dashboard",
+    href: "https://srcstash.vercel.app",
+    external: true,
+  },
+  {
+    image: "img04.png",
+    title: "Motorola Edge 60 Fusion — Product Experience",
+    alt: "Motorola Edge 60 Fusion product showcase landing page",
+    href: "https://motorola-edge-60.vercel.app",
+    external: true,
+  },
+  {
+    image: "img05.png",
+    title: "Kishan Vishwakarma — Full-Stack Portfolio",
+    alt: "Kishan Vishwakarma full-stack MERN developer portfolio",
+    href: "https://kishanvishwakarma.vercel.app",
+    external: true,
+  },
 ];
 
 export default function GradientSlider() {
@@ -42,23 +72,36 @@ export default function GradientSlider() {
   return (
     <section id="creative-playground" aria-labelledby="gradient-slider-title" className="gradient-slider-section relative z-6 bg-transparent py-20 md:py-28">
       <motion.div className="mx-auto max-w-3xl px-6 text-center" {...reveal}>
-        <h2 id="gradient-slider-title" className="section-title text-4xl text-white md:text-6xl"><TextFadeIn as="span">{"Selected"}</TextFadeIn><br /><em className="title-accent"><TextFadeIn as="span">{"Showcase"}</TextFadeIn></em></h2>
-<p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/65 md:text-lg">
-  <TextFadeIn as="span">
-    {"A curated collection of visual studies, interactive interfaces, and web experiences crafted with attention to motion, typography, and engineering detail."}
-  </TextFadeIn>
-</p>      </motion.div>
-      <motion.div ref={stageRef} data-lenis-prevent-horizontal className="gradient-slider-stage" role="region" aria-roledescription="carousel" aria-label="Interactive portfolio showcase carousel" aria-describedby="gradient-slider-help" tabIndex={0} {...reveal}>
+        <h2 id="gradient-slider-title" className="section-title text-4xl text-white md:text-6xl"><TextFadeIn as="span">{"Featured"}</TextFadeIn><br /><em className="title-accent"><TextFadeIn as="span">{"Projects"}</TextFadeIn></em></h2>
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/65 md:text-lg">
+          <TextFadeIn as="span">
+            {"Interactive web experiences, developer tools, and full-stack applications — click any project to explore it live."}
+          </TextFadeIn>
+        </p>
+      </motion.div>
+      <motion.div ref={stageRef} data-lenis-prevent-horizontal className="gradient-slider-stage" role="region" aria-roledescription="carousel" aria-label="Featured portfolio projects carousel" aria-describedby="gradient-slider-help" tabIndex={0} {...reveal}>
         <div className="gradient-slider-cards">
           {slides.map((slide, index) => (
             <article data-gradient-card key={slide.image} className="gradient-slider-card" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}>
-              <Image src={`/assets/gradient-slider/${slide.image}`} alt={slide.alt} width={360} height={450} unoptimized loading="eager" draggable={false} className="gradient-slider-image" />
+              <a
+                href={slide.href}
+                target={slide.external ? "_blank" : undefined}
+                rel={slide.external ? "noopener noreferrer" : undefined}
+                className="gradient-slider-link"
+                draggable={false}
+              >
+                <Image src={`/assets/gradient-slider/${slide.image}`} alt={slide.alt} width={880} height={520} unoptimized loading="eager" draggable={false} className="gradient-slider-image" />
+                <span className="gradient-slider-badge">
+                  <span>{slide.title}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </span>
+              </a>
             </article>
           ))}
         </div>
       </motion.div>
-      <p id="gradient-slider-help" className="sr-only">Scroll down to continue through the artwork and the rest of the page. Drag horizontally or use arrow keys when focused to explore all six images.</p>
-      <p className="sr-only" aria-live="polite" aria-atomic="true">Artwork {activeIndex + 1} of {slides.length}: {slides[activeIndex].title}</p>
+      <p id="gradient-slider-help" className="sr-only">Scroll down to continue through the projects and the rest of the page. Drag horizontally, use arrow keys, or click any project card to open it.</p>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">Project {activeIndex + 1} of {slides.length}: {slides[activeIndex].title}</p>
     </section>
   );
 }

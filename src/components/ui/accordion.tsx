@@ -30,11 +30,11 @@ const AccordionTrigger = React.forwardRef<React.ElementRef<typeof AccordionPrimi
     return (
       <AccordionPrimitive.Header className="m-0 flex font-normal normal-case tracking-normal">
         <AccordionPrimitive.Trigger ref={ref} className={cn(
-          "group flex flex-1 cursor-pointer items-center justify-between gap-5 rounded-sm py-6 text-left text-base font-medium normal-case tracking-normal text-[var(--foreground)] transition-colors hover:text-[var(--neon-ice)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-50 md:text-lg",
+          "group flex flex-1 cursor-pointer items-center justify-between gap-6 rounded-sm py-7 text-left text-lg font-medium normal-case tracking-[-0.02em] text-[var(--foreground)] transition-colors hover:text-[var(--neon-ice)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-50 md:text-[21px]",
           indicator === "plus" ? "[&[data-state=open]>svg]:rotate-45" : "[&[data-state=open]>svg]:rotate-180", className
         )} {...props}>
           {children}
-          <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--neon-ice)] transition-transform duration-200 motion-reduce:transition-none" />
+          <Icon aria-hidden="true" strokeWidth={1.35} className="h-6 w-6 shrink-0 text-[var(--neon-ice)] transition-transform duration-200 motion-reduce:transition-none" />
         </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
     );

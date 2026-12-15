@@ -2,9 +2,9 @@
 import { TextFadeIn, TextFadeInScope } from "@/components/ui/text-fade-in";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiArrowUpRight as ArrowUpRight } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,35 +12,50 @@ const services = [
   {
     id: "01", title: "Animated", subtitle: "Websites",
     image: "/assets/services/animated-websites.jpg",
-    imageAlt: "Sculpted dark glass wave with glowing orange and white light ribbons",
+    imageAlt: "Studio laptop mockup on a warm amber-orange backdrop displaying an animated creative portfolio website",
     description: "Expressive portfolio and brand websites brought to life with smooth motion, scroll storytelling, and responsive craft.",
     tags: ["GSAP animations", "Responsive UI", "Creative frontend"],
   },
   {
     id: "02", title: "Full-Stack", subtitle: "Web Apps",
     image: "/assets/services/fullstack-apps.jpg",
-    imageAlt: "Modular dark glass cubes connected by glowing orange and white light lines",
+    imageAlt: "Studio display and workstation mockup on a warm orange backdrop showing a full-stack SaaS analytics dashboard",
     description: "End-to-end web applications with clean interfaces, reliable APIs, authentication, and connected databases.",
     tags: ["React & Next.js", "Node.js & APIs", "PostgreSQL"],
   },
   {
     id: "03", title: "Interactive", subtitle: "3D & WebGL",
     image: "/assets/services/interactive-3d.jpg",
-    imageAlt: "Smoked glass sphere intertwined with chrome loops and orange reflections",
+    imageAlt: "Studio display mockup on a warm tangerine backdrop showcasing an interactive 3D WebGL shader experience",
     description: "Immersive shader visuals, 3D scenes, and playful micro-interactions that turn a visit into an experience worth exploring.",
     tags: ["Three.js & WebGL", "Custom shaders", "Micro-interactions"],
   },
   {
     id: "04", title: "Product", subtitle: "& Commerce",
     image: "/assets/services/product-commerce.jpg",
-    imageAlt: "Floating matte black and frosted glass slabs with orange edge highlights",
+    imageAlt: "Studio laptop mockup on a warm peach-terracotta backdrop presenting a modern e-commerce storefront",
     description: "Custom storefronts, SaaS dashboards, and tailored digital platforms engineered for clarity and performance.",
     tags: ["Custom storefronts", "Admin dashboards", "API integrations"],
   },
 ];
 
+const slideEntryOffset = (index: number) => {
+  switch (index % 4) {
+    case 0:
+      return { x: 0, y: 90, opacity: 0, scale: 1.06 };
+    case 1:
+      return { x: 110, y: 0, opacity: 0, scale: 1.06 };
+    case 2:
+      return { x: 0, y: -90, opacity: 0, scale: 1.06 };
+    default:
+      return { x: -110, y: 0, opacity: 0, scale: 1.06 };
+  }
+};
+
 export default function Services() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const sectionInView = useInView(containerRef, { amount: 0.2 });
+  const reducedMotion = useReducedMotion();
   const [activeService, setActiveService] = useState(0);
 
   useEffect(() => {
@@ -146,6 +161,7 @@ export default function Services() {
       }, "light-reveal");
       tl.to(panel, {
         backgroundColor: "#FAFAFA",
+        backgroundImage: "none",
         borderColor: "#E5E5E5",
         boxShadow: "0 0 0 rgba(0,0,0,0)",
         borderRadius: 0,
@@ -172,38 +188,47 @@ export default function Services() {
     <section id="services" aria-label="Capabilities" ref={containerRef} className="services-section">
       <div className="services-glow" aria-hidden="true" />
       {services.map((service, i) => {
+        const isImageVisible = !!reducedMotion || (sectionInView && activeService === i);
+        const hiddenState = slideEntryOffset(i);
         return (
           <div key={service.id} className="service-card" style={{ zIndex: services.length - i }}>
             <TextFadeInScope active={activeService === i}>
             <article className="service-panel" aria-labelledby={`service-${service.id}`}>
-              <div className="service-topline">
-                <span className="service-brand-label">
-                  <TextFadeIn as="span">{"PORTFOLIO / WHAT I BUILD"}</TextFadeIn></span>
-                <span><TextFadeIn as="span">{`${service.id} / 04`}</TextFadeIn></span>
-              </div>
-              <div className="service-content">
-                <div>
-                  <h2 id={`service-${service.id}`} className="section-title">
-                    <TextFadeIn as="span">{service.title}</TextFadeIn><br /><em className="title-accent"><TextFadeIn as="span" delay={0.1}>{service.subtitle}</TextFadeIn></em>
-                  </h2>
-                  <TextFadeIn delay={0.15}>{service.description}</TextFadeIn>
+              <div className="service-left">
+                <div className="service-topline">
+                  <span className="service-brand-label">
+                    <TextFadeIn as="span">{"PORTFOLIO / WHAT I BUILD"}</TextFadeIn></span>
                 </div>
-                <div className="service-symbol">
+                <div className="service-content">
+                  <div>
+                    <h2 id={`service-${service.id}`} className="section-title">
+                      <TextFadeIn as="span">{service.title}</TextFadeIn><br /><em className="title-accent"><TextFadeIn as="span" delay={0.1}>{service.subtitle}</TextFadeIn></em>
+                    </h2>
+                    <TextFadeIn delay={0.15}>{service.description}</TextFadeIn>
+                  </div>
+                </div>
+                <div className="service-bottomline">
+                  <ul className="service-tags">
+                    {service.tags.map((tag) => <li key={tag}><TextFadeIn as="span">{tag}</TextFadeIn></li>)}
+                  </ul>
+                </div>
+              </div>
+              <div className="service-symbol">
+                <motion.div
+                  className="service-image-motion"
+                  initial={reducedMotion ? false : hiddenState}
+                  animate={isImageVisible ? { x: 0, y: 0, opacity: 1, scale: 1 } : hiddenState}
+                  transition={{ duration: reducedMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
-                    width={460}
-                    height={460}
-                    sizes="(max-width: 768px) 0px, (max-width: 1200px) 340px, 460px"
+                    width={640}
+                    height={720}
+                    sizes="(max-width: 768px) 0px, 46vw"
                     className="service-image"
                   />
-                </div>
-              </div>
-              <div className="service-bottomline">
-                <ul className="service-tags">
-                  {service.tags.map((tag) => <li key={tag}><TextFadeIn as="span">{tag}</TextFadeIn></li>)}
-                </ul>
-                <ArrowUpRight className="service-arrow" aria-hidden="true" />
+                </motion.div>
               </div>
             </article>
             </TextFadeInScope>

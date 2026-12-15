@@ -61,10 +61,10 @@ export default function Home() {
       </div>
       </div>
       <div className="light-sections" style={{ position: "relative", zIndex: 4 }}>
-        <BendingMarquee />
         {/* <Testimonials /> */}
         <BusinessGrowth />
-        <Pricing />
+        <BendingMarquee />
+        {/* <Pricing /> */}
         <Faq />
         <Footer />
       </div>

@@ -13,15 +13,12 @@ const sections = [
 export default function AccordionGhost() {
   return (
     <Accordion type="single" collapsible variant="ghost" indicator="plus" className="faq-accordion w-full">
-      {sections.map((section, index) => (
+      {sections.map((section) => (
         <AccordionItem key={section.value} value={section.value}>
           <AccordionTrigger>
-            <span className="flex items-start gap-3">
-              <span className="mt-1 w-4 shrink-0 font-mono text-xs text-[var(--muted-text,var(--muted-foreground))]"><TextFadeIn as="span">{String(index + 1).padStart(2, "0")}</TextFadeIn></span>
-              <span><TextFadeIn as="span">{section.title}</TextFadeIn></span>
-            </span>
+            <span><TextFadeIn as="span">{section.title}</TextFadeIn></span>
           </AccordionTrigger>
-          <AccordionContent className="pl-7"><TextFadeIn>{section.body}</TextFadeIn></AccordionContent>
+          <AccordionContent><TextFadeIn>{section.body}</TextFadeIn></AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

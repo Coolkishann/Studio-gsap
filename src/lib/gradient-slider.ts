@@ -61,7 +61,7 @@ export function createGradientSlider(stage: HTMLDivElement, canvas: HTMLCanvasEl
   let reducedMotion = mediaQuery.matches;
   let step = 320, scroll = 0, velocity = 0, active = -1, target: number | null = null;
   let pageDriven = false;
-  let pointer: number | null = null, lastX = 0, lastPointerTime = 0;
+  let pointer: number | null = null, startX = 0, lastX = 0, lastPointerTime = 0, didDrag = false, suppressClick = false;
   let width = 0, height = 0, visible = false, frame = 0, previousTime = 0, lastDraw = 0, destroyed = false;
   let current: Palette = fallback.map(color => [...color]) as Palette;
   const maxScroll = () => Math.max(0, (cards.length - 1) * step);
@@ -128,7 +128,7 @@ export function createGradientSlider(stage: HTMLDivElement, canvas: HTMLCanvasEl
   function resize() {
     const previousStep = step;
     width = stage.clientWidth; height = stage.clientHeight;
-    step = (cards[0]?.offsetWidth || 300) + 28;
+    step = (cards[0]?.offsetWidth || 480) + 32;
     scroll = clampScroll(scroll / previousStep * step);
     target = null;
     if (canvas) {
@@ -147,12 +147,19 @@ export function createGradientSlider(stage: HTMLDivElement, canvas: HTMLCanvasEl
   function pointerDown(event: PointerEvent) {
     if (!event.isPrimary || event.button !== 0) return;
     pageDriven = false;
-    pointer = event.pointerId; lastX = event.clientX; lastPointerTime = performance.now(); velocity = 0; target = null;
-    stage.setPointerCapture(event.pointerId);
-    stage.classList.add("is-dragging");
+    pointer = event.pointerId; startX = event.clientX; lastX = event.clientX; lastPointerTime = performance.now(); velocity = 0; target = null;
+    didDrag = false;
+    suppressClick = false;
   }
   function pointerMove(event: PointerEvent) {
     if (event.pointerId !== pointer) return;
+    if (!didDrag && Math.abs(event.clientX - startX) > 6) {
+      didDrag = true;
+      suppressClick = true;
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add("is-dragging");
+    }
+    if (!didDrag) return;
     const now = performance.now(), dx = event.clientX - lastX;
     scroll = clampScroll(scroll - dx);
     velocity = reducedMotion ? 0 : -dx / Math.max((now - lastPointerTime) / 1000, 0.016);
@@ -165,8 +172,15 @@ export function createGradientSlider(stage: HTMLDivElement, canvas: HTMLCanvasEl
     if (performance.now() - lastPointerTime > 100 || event.type === "pointercancel") velocity = 0;
     if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
     stage.classList.remove("is-dragging");
-    if (reducedMotion) goTo(Math.round(scroll / step));
+    if (didDrag && reducedMotion) goTo(Math.round(scroll / step));
+    didDrag = false;
     start();
+  }
+  function handleClickCapture(event: MouseEvent) {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
   }
   function wheel(event: WheelEvent) {
     // Vertical gestures always scroll the page. Only horizontal gestures move cards.
@@ -199,6 +213,7 @@ export function createGradientSlider(stage: HTMLDivElement, canvas: HTMLCanvasEl
   stage.addEventListener("pointerup", pointerEnd);
   stage.addEventListener("pointercancel", pointerEnd);
   stage.addEventListener("lostpointercapture", pointerEnd);
+  stage.addEventListener("click", handleClickCapture, true);
   stage.addEventListener("wheel", wheel, { passive: false });
   stage.addEventListener("keydown", keyDown);
   document.addEventListener("visibilitychange", visibilityChange);
@@ -223,6 +238,7 @@ export function createGradientSlider(stage: HTMLDivElement, canvas: HTMLCanvasEl
       destroyed = true; stop(); resizeObserver.disconnect(); intersectionObserver.disconnect(); imageListeners.forEach(remove => remove());
       stage.removeEventListener("pointerdown", pointerDown); stage.removeEventListener("pointermove", pointerMove);
       stage.removeEventListener("pointerup", pointerEnd); stage.removeEventListener("pointercancel", pointerEnd); stage.removeEventListener("lostpointercapture", pointerEnd);
+      stage.removeEventListener("click", handleClickCapture, true);
       stage.removeEventListener("wheel", wheel); stage.removeEventListener("keydown", keyDown);
       document.removeEventListener("visibilitychange", visibilityChange); mediaQuery.removeEventListener("change", motionChange);
     },
